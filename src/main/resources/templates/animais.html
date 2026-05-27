@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerenciar Animais - Clínica Vet Amigos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        
+        .secao {
+            margin-bottom: 40px;
+        }
+        
+        .secao h2 {
+            color: #4CAF50;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        /* Estilo da barra de busca */
+        .busca-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .busca-container input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+        
+        .busca-container button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s;
+        }
+        
+        .busca-container button:hover {
+            background-color: #45a049;
+        }
+        
+        .limpar-btn {
+            padding: 10px 20px;
+            background-color: #666;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .limpar-btn:hover {
+            background-color: #555;
+        }
+        
+        /* Tabela */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        
+        table thead {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        table th {
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        table tbody tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        table tbody tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .sem-dados {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-style: italic;
+        }
+        
+        /* Formulário */
+        .formulario-container {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 4px;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .form-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group.full {
+            grid-template-columns: 1fr;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: Arial, sans-serif;
+            font-size: 1em;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        input[type="number"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+        }
+        
+        .form-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .form-buttons button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-salvar {
+            background-color: #4CAF50;
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-salvar:hover {
+            background-color: #45a049;
+        }
+        
+        .btn-limpar {
+            background-color: #999;
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-limpar:hover {
+            background-color: #888;
+        }
+        
+        /* Botão de Voltar */
+        .navegacao {
+            margin-top: 30px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-voltar {
+            background-color: #2196F3;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-voltar:hover {
+            background-color: #0b7dda;
+        }
+        
+        /* Mensagens */
+        .mensagem-sucesso {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border-left: 4px solid #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐾 Gerenciar Animais - Clínica Vet Amigos</h1>
+        
+        <!-- SEÇÃO 1: BUSCA -->
+        <div class="secao">
+            <h2>Buscar Animal</h2>
+            <form method="get" action="/animais" class="busca-container">
+                <input 
+                    type="text" 
+                    name="busca" 
+                    placeholder="Digite o nome do animal..." 
+                    th:value="${termoBusca}" 
+                />
+                <button type="submit">🔍 Buscar</button>
+                <a href="/animais" class="limpar-btn">Limpar</a>
+            </form>
+        </div>
+        
+        <!-- SEÇÃO 2: LISTAGEM -->
+        <div class="secao">
+            <h2>Lista de Animais</h2>
+            
+            <!-- Se houver animais -->
+            <div th:if="${!animais.isEmpty()}">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Espécie</th>
+                            <th>Raça</th>
+                            <th>Peso (kg)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="animal : ${animais}">
+                            <td th:text="${animal.nome}">-</td>
+                            <td th:text="${animal.especie}">-</td>
+                            <td th:text="${animal.raca}">-</td>
+                            <td th:text="${animal.peso}">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Se não houver animais -->
+            <div th:if="${animais.isEmpty()}" class="sem-dados">
+                <p>Nenhum animal encontrado.</p>
+            </div>
+        </div>
+        
+        <!-- SEÇÃO 3: FORMULÁRIO DE INSERÇÃO -->
+        <div class="secao">
+            <h2>Registrar Novo Animal</h2>
+            <form method="post" action="/animais" class="formulario-container">
+                <div class="form-group">
+                    <div>
+                        <label for="nome">Nome do Animal *</label>
+                        <input type="text" id="nome" name="nome" required />
+                    </div>
+                    <div>
+                        <label for="especie">Espécie *</label>
+                        <input type="text" id="especie" name="especie" required />
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <div>
+                        <label for="raca">Raça *</label>
+                        <input type="text" id="raca" name="raca" required />
+                    </div>
+                    <div>
+                        <label for="peso">Peso (kg) *</label>
+                        <input type="number" id="peso" name="peso" step="0.1" min="0" required />
+                    </div>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="submit" class="btn-salvar">💾 Salvar Animal</button>
+                    <button type="reset" class="btn-limpar">🔄 Limpar Formulário</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- NAVEGAÇÃO -->
+        <div class="navegacao">
+            <a href="/principal" class="btn-voltar">← Voltar para Principal</a>
+        </div>
+    </div>
+</body>
+</html>
