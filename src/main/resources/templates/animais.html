@@ -234,6 +234,40 @@
         .btn-voltar:hover {
             background-color: #0b7dda;
         }
+
+        .acao-form {
+            display: inline;
+            margin: 0;
+        }
+
+        .acao-btn {
+            display: inline-block;
+            padding: 8px 12px;
+            margin-right: 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-editar {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .btn-editar:hover {
+            background-color: #0b7dda;
+        }
+
+        .btn-excluir {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .btn-excluir:hover {
+            background-color: #da190b;
+        }
         
         /* Mensagens */
         .mensagem-sucesso {
@@ -278,6 +312,7 @@
                             <th>Espécie</th>
                             <th>Raça</th>
                             <th>Peso (kg)</th>
+                            <th>Ações</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -286,6 +321,12 @@
                             <td th:text="${animal.especie}">-</td>
                             <td th:text="${animal.raca}">-</td>
                             <td th:text="${animal.peso}">-</td>
+                            <td>
+                                <a th:href="@{'/animais/editar/' + ${animal.id}}" class="acao-btn btn-editar">Editar</a>
+                                <form th:action="@{'/animais/deletar/' + ${animal.id}}" method="post" class="acao-form" onsubmit="return confirmarExclusao()">
+                                    <button type="submit" class="acao-btn btn-excluir">Excluir</button>
+                                </form>
+                            </td>
                         </tr>
                     </tbody>
                 </table>
@@ -335,5 +376,10 @@
             <a href="/principal" class="btn-voltar">← Voltar para Principal</a>
         </div>
     </div>
+    <script>
+        function confirmarExclusao() {
+            return confirm('Tem certeza que deseja excluir este animal?');
+        }
+    </script>
 </body>
 </html>
